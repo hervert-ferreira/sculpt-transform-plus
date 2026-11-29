@@ -1,7 +1,7 @@
 <h1 align="center">Sculpt Transform Plus</h1>
 
 <p align="center">
-  <b>A Sculpt Mode Transform tool whose gizmo stays aligned with the sculpt pivot.</b><br>
+  <b>Place, align and remember the pivot for sculpt transforms.</b><br>
   A free add-on for Blender 5.3 and newer.
 </p>
 
@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/1ec407b9-aa71-47f8-9c73-a4b266f800a2
 - **Pivot Only.** Unlock the gizmo to move and rotate only the pivot, not the mesh (Blender 5.3's *Transform Only Pivot*), then lock it again.
 - **Buttons above the gizmo.** Unmasked Center, World Origin, Reset Orientation and Lock / Unlock, always one click away.
 - **The lock decides what the buttons move.** Locked, World Origin and Reset Orientation bring the mesh back to the world origin or to Global axes. Unlocked, they move only the pivot.
-- **Pivot remembered per object.** Each object keeps its pivot where you left it, saved in the .blend file. The first time, the pivot starts at the mesh center instead of the object origin. One click in the preferences clears it.
+- **Pivot remembered per object.** Each object keeps its pivot where you left it, saved in the .blend file. The first time, the pivot starts at the center of the mesh (its bounding box) instead of the object origin. One click in the preferences clears it.
 - **Keyboard transforms.** `G`, `R` and `S` move, rotate and scale with the transform tools, with axis locks and typed values as in Object Mode.
 - **Native undo.** `Ctrl Z`, `Ctrl Shift Z` and *Adjust Last Operation* keep the gizmo and the pivot together.
 - **Pivot Point taken care of.** Sculpt Mode hides the *Pivot Point* menu, but the Transform tool still follows it. With *3D Cursor* or *Active Element* set in Object Mode, the gizmo would leave the sculpt pivot, so in Sculpt Mode the add-on uses *Median Point* and gives your setting back when you leave.
@@ -71,7 +71,7 @@ https://github.com/user-attachments/assets/70f53c0e-3695-40d8-a695-b160e988a5e6
 
 **From Blender** (recommended): open *Edit › Preferences › Get Extensions*, search for **Sculpt Transform Plus** and click *Install*.
 
-**From a file:** download `sculpt_transform_plus-0.2.0.zip` from the [Releases](https://github.com/hervert-ferreira/sculpt-transform-plus/releases) page, then in Blender use *Edit › Preferences › Get Extensions*, open the menu in the top-right corner and choose *Install from Disk*.
+**From a file:** download `sculpt_transform_plus-0.2.1.zip` from the [Releases](https://github.com/hervert-ferreira/sculpt-transform-plus/releases) page, then in Blender use *Edit › Preferences › Get Extensions*, open the menu in the top-right corner and choose *Install from Disk*.
 
 Requires Blender **5.3** or newer.
 
@@ -86,7 +86,7 @@ Requires Blender **5.3** or newer.
 
 | Button | Name | What it does |
 |---|---|---|
-| <img src="images/buttons/unmasked_center.png" width="28"> | **Unmasked Center** | Pivot to the center of the unmasked area. With nothing masked: the mesh center, in Global orientation. |
+| <img src="images/buttons/unmasked_center.png" width="28"> | **Unmasked Center** | Pivot to the center of the unmasked area. With nothing masked: the average of all vertices, in Global orientation. |
 | <img src="images/buttons/home.png" width="28"> | **World Origin** | **Locked:** moves the mesh so the pivot lands on the world origin, and straightens it to Global axes. **Unlocked:** moves only the pivot to the world origin, in Global orientation. The object origin and the 3D Cursor are never changed. |
 | <img src="images/buttons/reset.png" width="28"> | **Reset Orientation** | **Locked:** turns the mesh back to Global axes around the pivot. **Unlocked:** turns only the pivot and the gizmo back to Global orientation. The pivot position is kept either way. |
 | <img src="images/buttons/lock_closed.png" width="28"> | **Locked** | The gizmo moves and rotates the mesh. Click to unlock. |
@@ -109,7 +109,7 @@ With any other tool, `Space` keeps your own *Spacebar Action* (Play, Tools or Se
 
 | Option | What it does |
 |---|---|
-| **Pivot on First Entry** | Where the pivot starts on an object without a remembered pivot: *Mesh Center* (default) or *Object Origin* (Blender's behavior). |
+| **Pivot on First Entry** | Where the pivot starts on an object without a remembered pivot: *Mesh Center* (default; the center of the object's bounding box) or *Object Origin* (Blender's behavior). |
 | **Remember Pivot per Object** | Each object keeps its pivot (position and rotation), saved in the .blend file. On by default. |
 | **Clear Pivot Memory** | Forgets the remembered pivot of every object in the file, after a confirmation. The object you are sculpting starts over right away. Save the file to keep the change. |
 | **Show Pivot Only Reminder** | Shows the blue "Pivot Only" bar while the gizmo is unlocked. On by default; the open lock still shows the state when it is off. |
@@ -120,7 +120,8 @@ With any other tool, `Space` keeps your own *Spacebar Action* (Play, Tools or Se
 
 **From Blender itself**
 
-- **Scaling along one axis follows the world axes.** When the gizmo is not in Global orientation, Blender scales Sculpt Mode along the world axes anyway. This also happens without the add-on (for example with the Cursor orientation). Uniform scale, moving and rotating work in any orientation. To scale along one axis, click **Reset Orientation** first.
+- **Scaling along one axis follows the world axes.** When the gizmo is not in Global orientation, Blender scales Sculpt Mode along the world axes anyway. This also happens without the add-on (for example with the Cursor orientation). Uniform scale, moving and rotating work in any orientation. To scale along one axis, click **Reset Orientation** first. Reported to Blender: [#167213](https://projects.blender.org/blender/blender/issues/167213).
+- **Non-uniform object scale distorts sculpt transforms.** If the object's scale is not the same on all axes, moving, rotating and scaling in Sculpt Mode stretch the mesh. Apply the scale first (*Object Mode › Ctrl A › Scale*). Known Blender issue: [#127398](https://projects.blender.org/blender/blender/issues/127398).
 - **Undoing a pivot-only change keeps the pivot.** Blender removes the step but leaves the pivot where it is; the gizmo stays on it. Use **Reset Orientation** or **World Origin** to bring it back.
 
 **Multires and Dyntopo**

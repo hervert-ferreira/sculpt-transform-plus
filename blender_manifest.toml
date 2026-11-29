@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 
 id = "sculpt_transform_plus"
-version = "0.2.0"
+version = "0.2.1"
 name = "Sculpt Transform Plus"
-tagline = "Transform gizmo that stays aligned with the sculpt pivot"
+tagline = "Place, align and remember the pivot for sculpt transforms"
 maintainer = "Hervert Ferreira"
 website = "https://github.com/hervert-ferreira/sculpt-transform-plus"
 type = "add-on"

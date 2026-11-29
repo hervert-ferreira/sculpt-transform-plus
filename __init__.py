@@ -794,7 +794,7 @@ def _store_pivot_memory(ctx):
 
 def _restore_pivot_memory(ctx):
     """Right after entering Sculpt Mode (native pivot at the origin, object axes): move the
-    pivot where it was left on this object, or to the mesh center the first time."""
+    pivot where it was left on this object, or to the bounding box center the first time."""
     obj = ctx.active_object
     if obj is None or obj.type != 'MESH':
         return
@@ -840,7 +840,7 @@ def _sync_mode(ctx, force=False):
         _set_entry_orientation(ctx)      # native pivot: object axes...
         _set_pivot_pos(ctx.active_object.matrix_world.translation)   # ...at the object origin
         try:
-            _restore_pivot_memory(ctx)   # then: where it was left, or the mesh center
+            _restore_pivot_memory(ctx)   # then: where it was left, or the bounding box center
         finally:
             _mark_ops_seen()    # never replay operators from before the change
 
@@ -996,7 +996,7 @@ class STP_OT_pivot_to_surface(Operator):
 
 
 class STP_OT_pivot_to_unmasked_center(Operator):
-    """Pivot to the center of the unmasked area (the mesh center when nothing is masked)"""
+    """Pivot to the center of the unmasked area (the average of all vertices when nothing is masked)"""
     bl_idname = "stp.pivot_to_unmasked_center"
     bl_label = "Pivot to Unmasked Center"
     bl_options = {'REGISTER'}
@@ -1529,7 +1529,8 @@ class STP_AddonPreferences(AddonPreferences):
         col = layout.column(heading="Pivot")
         col.prop(self, "entry_pivot")
         col.prop(self, "remember_pivot")
-        split = col.split(factor=0.4)          # line the button up with the options
+        # Line the button up with the option fields, using the same factor as property split.
+        split = col.split(factor=getattr(col, "property_split_factor", 0.4))
         split.label(text="")
         row = split.row()
         row.enabled = bool(_objects_with_memory())
